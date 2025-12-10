@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heartfelt Apology for Ayesha Usman</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+            pointer-events: none;
+        }
+        
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: all;
+        }
+        
+        .heart {
+            color: #ff4757;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .btn {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 71, 87, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f0f;
+            opacity: 0.7;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .auto-progress {
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(to right, #ff6b6b, #ff4757);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            border-radius: 0 0 0 16px;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    <div class="relative w-full max-w-2xl h-[600px] bg-white rounded-2xl shadow-2xl overflow-hidden">
+        <!-- Auto-progress bar -->
+        <div id="autoProgress" class="auto-progress"></div>
+        
+        <!-- Slide 1: Name Input -->
+        <div id="slide-1" class="slide active">
+            <div class="text-center px-6">
+                <div class="mb-8">
+                    <i class="fas fa-heart heart text-6xl mb-6"></i>
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">A Special Apology</h1>
+                    <p class="text-gray-600 text-lg">This heartfelt message is for someone very special</p>
+                </div>
+                
+                <div class="mb-10">
+                    <p class="text-gray-700 mb-6">To proceed, please enter the name of the person this apology is intended for:</p>
+                    
+                    <div class="relative max-w-md mx-auto">
+                        <input 
+                            type="text" 
+                            id="nameInput" 
+                            placeholder="Enter the name here..." 
+                            class="w-full p-4 pr-12 border-2 border-gray-300 rounded-xl focus:border-pink-500 focus:outline-none focus:ring-2 focus:ring-pink-200 text-lg"
+                            autocomplete="off"
+                        >
+                        <i class="fas fa-user absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                    
+                    <p id="errorMessage" class="text-red-500 mt-3 text-sm hidden">
+                        <i class="fas fa-exclamation-circle mr-1"></i> This apology is only for Someone Special ❤️. Please enter the correct name  <span style="color: green;">[Full Name]</span>.
+                    </p>
+                </div>
+                
+                <button 
+                    id="nextBtn1" 
+                    class="next-btn btn bg-gradient-to-r from-pink-500 to-purple-600 text-white font-semibold py-3 px-8 rounded-xl text-lg shadow-lg hover:shadow-xl transition-all duration-300"
+                    data-next="2"
+                >
+                    Continue to Apology <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+                
+                <div class="mt-12 text-gray-500 text-sm">
+                    <p><i class="fas fa-lock mr-2"></i> Your name will only be used to personalize this experience</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 2: Apology Start -->
+        <div id="slide-2" class="slide">
+            <div class="text-center px-6">
+                <div class="mb-10">
+                    <div class="floating inline-block">
+                        <i class="fas fa-dove text-5xl text-blue-400 mb-6"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Dear <span id="userName" class="text-pink-600">Ayesha Usman</span>,</h2>
+                    <p class="text-xl text-gray-700 max-w-lg mx-auto">What you're about to read comes from the heart. Please take a moment to go through each slide.</p>
+                </div>
+                
+                <div class="mb-12 bg-pink-50 p-6 rounded-2xl border border-pink-200 max-w-lg mx-auto">
+                    <i class="fas fa-quote-left text-3xl text-pink-300 mb-4"></i>
+                    <p class="text-gray-700 italic text-lg">Sometimes words are not enough to express how sorry I am, but I'll try my best.</p>
+                </div>
+                
+                <button 
+                    id="nextBtn2" 
+                    class="next-btn btn bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold py-3 px-8 rounded-xl text-lg shadow-lg hover:shadow-xl transition-all duration-300"
+                    data-next="3"
+                >
+                    Next <i class="fas fa-heart ml-2"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Slide 3: First Apology -->
+        <div id="slide-3" class="slide">
+            <div class="text-center px-6">
+                <div class="mb-10">
+                    <div class="inline-block p-4 bg-red-50 rounded-full mb-6">
+                        <i class="fas fa-heart-broken text-5xl text-red-400"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">I'm Truly Sorry</h2>
+                    
+                    <div class="max-w-lg mx-auto">
+                        <p class="text-gray-700 text-lg mb-6">I know I've hurt you, and for that, I am deeply regretful. My actions were thoughtless, and I failed to consider how they would affect you.</p>
+                        
+                        <div class="bg-gradient-to-r from-red-50 to-pink-50 p-5 rounded-xl border-l-4 border-red-400 text-left">
+                            <p class="text-gray-800"><span class="font-bold text-red-500">My mistake</span> was not realizing the impact of my words/actions on you until it was too late.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button 
+                    id="nextBtn3" 
+                    class="next-btn btn bg-gradient-to-r from-red-500 to-pink-600 text-white font-semibold py-3 px-8 rounded-xl text-lg shadow-lg hover:shadow-xl transition-all duration-300"
+                    data-next="4"
+                >
+                    Continue <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Slide 4: Second Apology -->
+        <div id="slide-4" class="slide">
+            <div class="text-center px-6">
+                <div class="mb-10">
+                    <div class="inline-block p-4 bg-yellow-50 rounded-full mb-6">
+                        <i class="fas fa-hand-holding-heart text-5xl text-yellow-500"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">You Mean So Much To Me</h2>
+                    
+                    <div class="max-w-lg mx-auto">
+                        <p class="text-gray-700 text-lg mb-6">Our relationship is precious to me, and I hate that I've done something to damage it. You're one of the most important people in my life.</p>
+                        
+                        <div class="flex flex-wrap justify-center gap-4 mb-8">
+                            <div class="bg-yellow-100 p-4 rounded-xl">
+                                <i class="fas fa-star text-yellow-500 text-2xl mb-2"></i>
+                                <p class="font-medium">You're amazing</p>
+                            </div>
+                            <div class="bg-pink-100 p-4 rounded-xl">
+                                <i class="fas fa-gem text-pink-500 text-2xl mb-2"></i>
+                                <p class="font-medium">You're precious</p>
+                            </div>
+                            <div class="bg-blue-100 p-4 rounded-xl">
+                                <i class="fas fa-sun text-blue-500 text-2xl mb-2"></i>
+                                <p class="font-medium">You're my sunshine</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button 
+                    id="nextBtn4" 
+                    class="next-btn btn bg-gradient-to-r from-yellow-500 to-orange-600 text-white font-semibold py-3 px-8 rounded-xl text-lg shadow-lg hover:shadow-xl transition-all duration-300"
+                    data-next="5"
+                >
+                    Next <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Slide 5: Promise Slide -->
+        <div id="slide-5" class="slide">
+            <div class="text-center px-6">
+                <div class="mb-10">
+                    <div class="inline-block p-4 bg-green-50 rounded-full mb-6">
+                        <i class="fas fa-handshake text-5xl text-green-500"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">My Promise To You</h2>
+                    
+                    <div class="max-w-lg mx-auto">
+                        <p class="text-gray-700 text-lg mb-8">I promise to learn from this mistake and be more considerate of your feelings in the future. I will do better because you deserve the best version of me.</p>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center bg-green-50 p-4 rounded-xl">
+                                <i class="fas fa-check-circle text-green-500 text-2xl mr-4"></i>
+                                <p class="text-left">I will think before I speak/act</p>
+                            </div>
+                            <div class="flex items-center bg-blue-50 p-4 rounded-xl">
+                                <i class="fas fa-check-circle text-blue-500 text-2xl mr-4"></i>
+                                <p class="text-left">I will be more attentive to your feelings</p>
+                            </div>
+                            <div class="flex items-center bg-purple-50 p-4 rounded-xl">
+                                <i class="fas fa-check-circle text-purple-500 text-2xl mr-4"></i>
+                                <p class="text-left">I will work to rebuild your trust</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button 
+                    id="nextBtn5" 
+                    class="next-btn btn bg-gradient-to-r from-green-500 to-teal-600 text-white font-semibold py-3 px-8 rounded-xl text-lg shadow-lg hover:shadow-xl transition-all duration-300"
+                    data-next="6"
+                >
+                    Almost There <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Slide 6: Final Slide -->
+        <div id="slide-6" class="slide">
+            <div class="text-center px-6">
+                <div class="mb-10">
+                    <div class="floating inline-block mb-6">
+                        <i class="fas fa-heart heart text-6xl"></i>
+                    </div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6 cursive">With All My Heart</h2>
+                    
+                    <div class="max-w-lg mx-auto">
+                        <p class="text-gray-700 text-xl mb-8">I hope you can find it in your heart to forgive me. I miss you and our connection means everything to me.</p>
+                        
+                        <div class="bg-gradient-to-r from-pink-100 to-purple-100 p-6 rounded-2xl mb-8">
+                            <p class="text-2xl cursive text-gray-800">"Please forgive me, <span class="text-pink-600 font-bold" id="finalName">Ayesha Usman</span>"</p>
+                        </div>
+                        
+                        <div class="p-5 bg-white border border-gray-200 rounded-xl shadow-sm">
+                            <p class="text-gray-600 mb-2">From the bottom of my heart,</p>
+                            <p class="text-gray-800 font-bold text-lg">Someone who truly cares about you</p>
+                            <p class="text-green-800 font-bold text-lg">Saqlain Abbas</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button 
+                    id="restartBtn" 
+                    class="restart-btn btn bg-gradient-to-r from-purple-500 to-pink-600 text-white font-semibold py-3 px-8 rounded-xl text-lg shadow-lg hover:shadow-xl transition-all duration-300 pulse"
+                >
+                    <i class="fas fa-redo mr-2"></i> Start Over
+                </button>
+            </div>
+        </div>
+        
+        <!-- Progress Indicators -->
+        <div class="absolute bottom-4 left-0 right-0">
+            <div class="flex justify-center space-x-2">
+                <div class="w-3 h-3 rounded-full bg-pink-400 slide-indicator active" data-slide="1"></div>
+                <div class="w-3 h-3 rounded-full bg-gray-300 slide-indicator" data-slide="2"></div>
+                <div class="w-3 h-3 rounded-full bg-gray-300 slide-indicator" data-slide="3"></div>
+                <div class="w-3 h-3 rounded-full bg-gray-300 slide-indicator" data-slide="4"></div>
+                <div class="w-3 h-3 rounded-full bg-gray-300 slide-indicator" data-slide="5"></div>
+                <div class="w-3 h-3 rounded-full bg-gray-300 slide-indicator" data-slide="6"></div>
+            </div>
+        </div>
+        
+        <!-- Auto Next Timer Display -->
+        <div id="autoNextTimer" class="absolute top-4 right-4 bg-gray-800 text-white text-xs px-3 py-1 rounded-full hidden">
+            Next in: <span id="timerCount">5</span>s
+        </div>
+    </div>
+    
+    <script>
+        // DOM elements
+        const nameInput = document.getElementById('nameInput');
+        const errorMessage = document.getElementById('errorMessage');
+        const userNameElements = document.querySelectorAll('#userName, #finalName');
+        const autoNextTimer = document.getElementById('autoNextTimer');
+        const timerCount = document.getElementById('timerCount');
+        const autoProgress = document.getElementById('autoProgress');
+        
+        // Valid name (case-insensitive)
+        const validName = "ayesha usman";
+        
+        // Current slide index
+        let currentSlide = 1;
+        let autoNextTimeout = null;
+        let timerInterval = null;
+        let countdown = 5;
+        
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate first slide elements
+            gsap.from("#slide-1 h1", {duration: 1, y: -30, opacity: 0});
+            gsap.from("#slide-1 p", {duration: 1, y: -20, opacity: 0, delay: 0.3});
+            gsap.from("#slide-1 input", {duration: 1, y: 20, opacity: 0, delay: 0.6});
+            gsap.from("#slide-1 button", {duration: 1, y: 20, opacity: 0, delay: 0.9});
+            
+            // Event delegation for all next buttons
+            document.addEventListener('click', function(e) {
+                // Handle next buttons
+                if (e.target.closest('.next-btn')) {
+                    const nextSlide = parseInt(e.target.closest('.next-btn').getAttribute('data-next'));
+                    navigateToSlide(nextSlide);
+                }
+                
+                // Handle restart button
+                if (e.target.closest('.restart-btn')) {
+                    restartApp();
+                }
+            });
+            
+            // Allow Enter key to submit name
+            nameInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    validateAndProceed();
+                }
+            });
+            
+            // Focus on input field
+            nameInput.focus();
+        });
+        
+        // Validate name and proceed to next slide
+        function validateAndProceed() {
+            const enteredName = nameInput.value.trim().toLowerCase();
+            
+            // Check if name matches (case-insensitive)
+            if (enteredName === validName.toLowerCase()) {
+                // Update all instances of the user's name with proper capitalization
+                userNameElements.forEach(element => {
+                    element.textContent = "Ayesha Usman";
+                });
+                
+                // Hide error message if shown
+                errorMessage.classList.add('hidden');
+                
+                // Navigate to slide 2
+                navigateToSlide(2);
+            } else {
+                // Show error message with animation
+                errorMessage.classList.remove('hidden');
+                gsap.fromTo("#errorMessage", 
+                    {scale: 0.8, opacity: 0}, 
+                    {scale: 1, opacity: 1, duration: 0.5}
+                );
+                
+                // Shake the input field
+                gsap.to("#nameInput", {
+                    x: [-10, 10, -10, 10, 0],
+                    duration: 0.5,
+                    ease: "power1.out"
+                });
+            }
+        }
+        
+        // Navigate to a specific slide with animation
+        function navigateToSlide(slideNumber) {
+            // Clear any existing auto-next timer
+            clearTimeout(autoNextTimeout);
+            clearInterval(timerInterval);
+            autoNextTimer.classList.add('hidden');
+            autoProgress.style.width = '0%';
+            
+            // Don't navigate if already on the slide
+            if (slideNumber === currentSlide) return;
+            
+            // Get current and next slide elements
+            const currentSlideElement = document.getElementById(`slide-${currentSlide}`);
+            const nextSlideElement = document.getElementById(`slide-${slideNumber}`);
+            
+            // Animate out current slide
+            gsap.to(currentSlideElement, {
+                opacity: 0,
+                y: -30,
+                duration: 0.5,
+                ease: "power2.inOut",
+                onComplete: () => {
+                    currentSlideElement.classList.remove('active');
+                    nextSlideElement.classList.add('active');
+                    
+                    // Animate in next slide
+                    gsap.fromTo(nextSlideElement, 
+                        {opacity: 0, y: 30},
+                        {opacity: 1, y: 0, duration: 0.7, ease: "power2.out"}
+                    );
+                    
+                    // Update progress indicators
+                    updateSlideIndicators(slideNumber);
+                    
+                    // Trigger slide-specific animations
+                    animateSlideContent(slideNumber);
+                    
+                    // Update current slide
+                    currentSlide = slideNumber;
+                    
+                    // Start auto-next timer for slides 2-5 (but not for the last slide)
+                    if (slideNumber >= 2 && slideNumber <= 5) {
+                        startAutoNextTimer(slideNumber);
+                    }
+                }
+            });
+        }
+        
+        // Start auto-next timer
+        function startAutoNextTimer(currentSlideNum) {
+            countdown = 15; // Reset countdown to 7 seconds
+            timerCount.textContent = countdown;
+            autoNextTimer.classList.remove('hidden');
+            
+            // Reset progress bar
+            autoProgress.style.width = '0%';
+            
+            // Animate progress bar
+            gsap.to(autoProgress, {
+                width: '100%',
+                duration: countdown,
+                ease: "linear"
+            });
+            
+            // Start countdown
+            timerInterval = setInterval(() => {
+                countdown--;
+                timerCount.textContent = countdown;
+                
+                if (countdown <= 0) {
+                    clearInterval(timerInterval);
+                    navigateToSlide(currentSlideNum + 1);
+                }
+            }, 1000);
+            
+            // Set timeout for auto navigation
+            autoNextTimeout = setTimeout(() => {
+                navigateToSlide(currentSlideNum + 1);
+            }, countdown * 1000);
+        }
+        
+        // Update the progress indicators
+        function updateSlideIndicators(slideNumber) {
+            document.querySelectorAll('.slide-indicator').forEach(indicator => {
+                const indicatorSlide = parseInt(indicator.getAttribute('data-slide'));
+                
+                if (indicatorSlide === slideNumber) {
+                    indicator.classList.remove('bg-gray-300');
+                    indicator.classList.add('bg-pink-400');
+                    indicator.classList.add('active');
+                } else if (indicatorSlide < slideNumber) {
+                    indicator.classList.remove('bg-gray-300');
+                    indicator.classList.add('bg-pink-300');
+                    indicator.classList.remove('active');
+                } else {
+                    indicator.classList.add('bg-gray-300');
+                    indicator.classList.remove('bg-pink-400', 'bg-pink-300');
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+        
+        // Animate content for each slide
+        function animateSlideContent(slideNumber) {
+            const slideElement = document.getElementById(`slide-${slideNumber}`);
+            
+            switch(slideNumber) {
+                case 2:
+                    gsap.from(slideElement.querySelector('h2'), {duration: 0.8, y: -30, opacity: 0, delay: 0.2});
+                    gsap.from(slideElement.querySelector('p'), {duration: 0.8, y: 20, opacity: 0, delay: 0.4});
+                    gsap.from(slideElement.querySelector('.bg-pink-50'), {duration: 0.8, scale: 0.8, opacity: 0, delay: 0.6});
+                    gsap.from(slideElement.querySelector('button'), {duration: 0.8, y: 30, opacity: 0, delay: 0.8});
+                    break;
+                    
+                case 3:
+                    gsap.from(slideElement.querySelector('h2'), {duration: 0.8, y: -30, opacity: 0, delay: 0.2});
+                    gsap.from(slideElement.querySelector('.fa-heart-broken'), {
+                        duration: 1, 
+                        rotation: 360, 
+                        scale: 0, 
+                        opacity: 0,
+                        delay: 0.3
+                    });
+                    gsap.from(slideElement.querySelectorAll('p'), {
+                        duration: 0.8, 
+                        y: 20, 
+                        opacity: 0, 
+                        delay: 0.5, 
+                        stagger: 0.2
+                    });
+                    gsap.from(slideElement.querySelector('.bg-gradient-to-r'), {
+                        duration: 0.8, 
+                        x: -50, 
+                        opacity: 0, 
+                        delay: 0.8
+                    });
+                    gsap.from(slideElement.querySelector('button'), {
+                        duration: 0.8, 
+                        y: 30, 
+                        opacity: 0, 
+                        delay: 1
+                    });
+                    break;
+                    
+                case 4:
+                    gsap.from(slideElement.querySelector('h2'), {duration: 0.8, y: -30, opacity: 0, delay: 0.2});
+                    gsap.from(slideElement.querySelector('.fa-hand-holding-heart'), {
+                        duration: 1, 
+                        rotation: 360, 
+                        scale: 0, 
+                        opacity: 0,
+                        delay: 0.3
+                    });
+                    gsap.from(slideElement.querySelector('p'), {
+                        duration: 0.8, 
+                        y: 20, 
+                        opacity: 0, 
+                        delay: 0.5
+                    });
+                    gsap.from(slideElement.querySelectorAll('.bg-yellow-100, .bg-pink-100, .bg-blue-100'), {
+                        duration: 0.6, 
+                        scale: 0, 
+                        opacity: 0, 
+                        delay: 0.7, 
+                        stagger: 0.2
+                    });
+                    gsap.from(slideElement.querySelector('button'), {
+                        duration: 0.8, 
+                        y: 30, 
+                        opacity: 0, 
+                        delay: 1
+                    });
+                    break;
+                    
+                case 5:
+                    gsap.from(slideElement.querySelector('h2'), {duration: 0.8, y: -30, opacity: 0, delay: 0.2});
+                    gsap.from(slideElement.querySelector('.fa-handshake'), {
+                        duration: 1, 
+                        rotation: 360, 
+                        scale: 0, 
+                        opacity: 0,
+                        delay: 0.3
+                    });
+                    gsap.from(slideElement.querySelector('p'), {
+                        duration: 0.8, 
+                        y: 20, 
+                        opacity: 0, 
+                        delay: 0.5
+                    });
+                    gsap.from(slideElement.querySelectorAll('.flex.items-center'), {
+                        duration: 0.6, 
+                        x: -50, 
+                        opacity: 0, 
+                        delay: 0.7, 
+                        stagger: 0.2
+                    });
+                    gsap.from(slideElement.querySelector('button'), {
+                        duration: 0.8, 
+                        y: 30, 
+                        opacity: 0, 
+                        delay: 1
+                    });
+                    break;
+                    
+                case 6:
+                    // Create confetti effect
+                    createConfetti();
+                    
+                    gsap.from(slideElement.querySelector('h2'), {
+                        duration: 1, 
+                        y: -30, 
+                        opacity: 0,
+                        delay: 0.3
+                    });
+                    gsap.from(slideElement.querySelector('.fa-heart'), {
+                        duration: 1.5, 
+                        scale: 0, 
+                        opacity: 0,
+                        ease: "back.out(1.7)",
+                        delay: 0.4
+                    });
+                    gsap.from(slideElement.querySelector('p'), {
+                        duration: 1, 
+                        y: 20, 
+                        opacity: 0, 
+                        delay: 0.7
+                    });
+                    gsap.from(slideElement.querySelector('.bg-gradient-to-r'), {
+                        duration: 1, 
+                        scale: 0.8, 
+                        opacity: 0, 
+                        delay: 1
+                    });
+                    gsap.from(slideElement.querySelector('.bg-white'), {
+                        duration: 1, 
+                        y: 30, 
+                        opacity: 0, 
+                        delay: 1.2
+                    });
+                    gsap.from(slideElement.querySelector('button'), {
+                        duration: 1, 
+                        y: 30, 
+                        opacity: 0, 
+                        delay: 1.5
+                    });
+                    break;
+            }
+        }
+        
+        // Create confetti effect for final slide
+        function createConfetti() {
+            const colors = ['#ff4757', '#2ed573', '#1e90ff', '#ffa502', '#ff6b81', '#70a1ff'];
+            const container = document.querySelector('.relative');
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = Math.random() * 10 + 5 + 'px';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                
+                container.appendChild(confetti);
+                
+                // Animate confetti falling
+                gsap.to(confetti, {
+                    y: 600,
+                    x: Math.random() * 100 - 50,
+                    rotation: Math.random() * 360,
+                    duration: Math.random() * 3 + 2,
+                    delay: Math.random() * 0.5,
+                    ease: "power1.out",
+                    onComplete: () => confetti.remove()
+                });
+            }
+        }
+        
+        // Restart the application
+        function restartApp() {
+            // Clear any existing timers
+            clearTimeout(autoNextTimeout);
+            clearInterval(timerInterval);
+            
+            // Reset to first slide
+            currentSlide = 1;
+            
+            // Hide all slides except first
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+                slide.style.opacity = '0';
+                slide.style.transform = 'translateY(0)';
+            });
+            
+            // Show first slide
+            const firstSlide = document.getElementById('slide-1');
+            firstSlide.classList.add('active');
+            gsap.to(firstSlide, {opacity: 1, duration: 0.5});
+            
+            // Reset progress indicators
+            updateSlideIndicators(1);
+            
+            // Clear the name input and focus
+            nameInput.value = '';
+            nameInput.focus();
+            
+            // Hide error message
+            errorMessage.classList.add('hidden');
+            
+            // Hide auto-next timer
+            autoNextTimer.classList.add('hidden');
+            autoProgress.style.width = '0%';
+            
+            // Remove all confetti
+            document.querySelectorAll('.confetti').forEach(el => el.remove());
+            
+            // Re-animate first slide
+            gsap.from("#slide-1 h1", {duration: 0.8, y: -30, opacity: 0});
+            gsap.from("#slide-1 p", {duration: 0.8, y: -20, opacity: 0, delay: 0.2});
+            gsap.from("#slide-1 input", {duration: 0.8, y: 20, opacity: 0, delay: 0.4});
+            gsap.from("#slide-1 button", {duration: 0.8, y: 20, opacity: 0, delay: 0.6});
+        }
+    </script>
+</body>
+</html>
